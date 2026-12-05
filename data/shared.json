@@ -1,0 +1,162 @@
+{
+  "contact": {
+    "emailBusiness": "info@waleedmahrous.com",
+    "emailPersonal": "waleed.elsagheer17@gmail.com",
+    "whatsapp": "818043262099",
+    "whatsappDisplay": "+81 80 4326 2099",
+    "linkedin": "https://www.linkedin.com/in/waleedmahrous",
+    "sbsPage": "https://www.linkedin.com/company/stop-birdstrike/",
+    "youtube": "https://www.youtube.com/@Stop_BIRDSTRIKE",
+    "website": "https://waleedmahrous.com",
+    "booking": "https://waleedmahrous.com/book-an-appointment-for-a-wildlife-hazard-management-consultation"
+  },
+  "cvFiles": {
+    "en": "cv/Waleed-Mahrous-CV-EN.pdf",
+    "ar": "cv/Waleed-Mahrous-CV-AR.pdf"
+  },
+  "markers": [
+    {
+      "id": "jp",
+      "lon": 139.69,
+      "lat": 35.69,
+      "k": "career",
+      "f": "jp"
+    },
+    {
+      "id": "eg",
+      "lon": 31.24,
+      "lat": 30.04,
+      "k": "career",
+      "f": "eg"
+    },
+    {
+      "id": "sd",
+      "lon": 32.53,
+      "lat": 15.5,
+      "k": "training",
+      "f": "sd"
+    },
+    {
+      "id": "sa",
+      "lon": 46.7,
+      "lat": 24.6,
+      "k": "training",
+      "f": "sa"
+    },
+    {
+      "id": "td",
+      "lon": 15.05,
+      "lat": 12.13,
+      "k": "trainees",
+      "f": "td"
+    },
+    {
+      "id": "ng",
+      "lon": 7.5,
+      "lat": 9.06,
+      "k": "trainees",
+      "f": "ng"
+    },
+    {
+      "id": "gh",
+      "lon": -0.19,
+      "lat": 5.6,
+      "k": "trainees",
+      "f": "gh"
+    },
+    {
+      "id": "my",
+      "lon": 101.69,
+      "lat": 3.14,
+      "k": "projects",
+      "f": "my"
+    },
+    {
+      "id": "in",
+      "lon": 72.87,
+      "lat": 19.07,
+      "k": "projects",
+      "f": "in"
+    },
+    {
+      "id": "bd",
+      "lon": 90.41,
+      "lat": 23.81,
+      "k": "projects",
+      "f": "bd"
+    }
+  ],
+  "arcs": [
+    [
+      "eg",
+      "sd"
+    ],
+    [
+      "eg",
+      "sa"
+    ],
+    [
+      "eg",
+      "td"
+    ],
+    [
+      "eg",
+      "ng"
+    ],
+    [
+      "eg",
+      "gh"
+    ],
+    [
+      "jp",
+      "eg"
+    ],
+    [
+      "jp",
+      "my"
+    ],
+    [
+      "jp",
+      "in"
+    ],
+    [
+      "jp",
+      "bd"
+    ]
+  ],
+  "tools": [
+    {
+      "id": "orientation",
+      "url": "https://waleedmahrous.com/doc-9137-orientation-platform",
+      "viz": "modules"
+    },
+    {
+      "id": "essentials",
+      "url": "https://waleedmahrous.com/wildlife-hazard-management-essentials",
+      "viz": "course"
+    },
+    {
+      "id": "awra",
+      "url": "https://waleedmahrous.com/aviation-wildlife-risk-assessment-awra-tool",
+      "viz": "matrix",
+      "img": "assets/tools/awra.webp"
+    },
+    {
+      "id": "intelligence",
+      "url": "https://waleedmahrous.com/aviation-wildlife-hazards-management-and-risk-assessment-tool",
+      "viz": "pressure",
+      "img": "assets/tools/intelligence.webp"
+    },
+    {
+      "id": "habitat2d",
+      "url": "https://waleedmahrous.com/habitat-scanner-tool",
+      "viz": "habitat2d"
+    },
+    {
+      "id": "habitat3d",
+      "url": "https://habitat-scanner-3d.waleedmahrous.com",
+      "viz": "rings",
+      "img": "assets/tools/habitat3d.webp"
+    }
+  ]
+}

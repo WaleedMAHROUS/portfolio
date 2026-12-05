@@ -1,0 +1,345 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "meta": {
+    "title": "Waleed Mahrous | Airport Wildlife Hazard Management, Environment & Safety, Sustainable Aviation Fuel",
+    "description": "Waleed Mahrous: veterinarian, airport wildlife hazard management and environment and safety specialist, and Section Chief at Euglena Co., Ltd. (Japan) on sustainable aviation fuel. Founder of StopBIRDSTRIKE."
+  },
+  "ui": {
+    "skipLink": "Skip to content",
+    "skipIntro": "Skip intro",
+    "replayIntro": "Replay intro",
+    "scanning": "SCANNING",
+    "scan": "SCAN",
+    "subject": "SUBJECT",
+    "langBtn": "عربي",
+    "langAria": "Switch to Arabic",
+    "home": "Home",
+    "theme": "Theme",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "textSmaller": "Smaller text",
+    "textLarger": "Larger text",
+    "listen": "Listen",
+    "stop": "Stop",
+    "close": "Close",
+    "nav": {"globe": "Globe", "expertise": "Expertise", "journey": "Journey", "credentials": "Credentials", "tools": "Tools", "contact": "Contact", "cv": "CV"},
+    "navShort": {"globe": "Globe", "expertise": "Skills", "journey": "Journey", "credentials": "Creds", "tools": "Tools", "contact": "Contact", "cv": "CV"},
+    "hint": "Drag to rotate. Scroll or pinch to zoom. Select a marker.",
+    "legend": {"career": "Career base", "training": "Training and consultancy", "projects": "Projects", "trainees": "Trainees from"},
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view",
+    "globeLabel": "Interactive globe showing where Waleed Mahrous has worked, trained people and delivered projects.",
+    "markerList": "Places",
+    "downloadCv": "Download CV (PDF)",
+    "downloadCvEn": "CV in English (PDF)",
+    "downloadCvAr": "CV in Arabic (PDF)",
+    "print": "Print this page",
+    "book": "Book a free 30-minute WHMP gap review",
+    "explore": "Explore my work",
+    "rolesTitle": "Roles I am open to",
+    "doorsTitle": "What brings you here?",
+    "viewTool": "Open tool",
+    "free": "Free",
+    "beta": "Beta",
+    "filters": {"all": "All", "whm": "Wildlife hazard", "ehs": "Environment and safety", "saf": "Sustainable fuel", "vet": "Veterinary"},
+    "journeyTag": "Log // career",
+    "credTag": "Record // credentials",
+    "toolsTag": "Output // free tools",
+    "contactTag": "Contact // open line",
+    "cvTag": "Resume // overview",
+    "expertiseTag": "Profile // expertise",
+    "preferred": "Business",
+    "personal": "Personal",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "sbsPage": "StopBIRDSTRIKE page",
+    "youtube": "YouTube",
+    "contactTitle": "Let's talk",
+    "contactText": "Airport wildlife hazard reviews, WHMP gap analysis, training, environment and safety systems, or sustainable aviation fuel projects. The first 30 minutes of a WHMP gap review are free.",
+    "bookShort": "Book a free consultation",
+    "sayHello": "Write to me",
+    "toolsTitle": "StopBIRDSTRIKE: free tools for safer airports",
+    "toolsSub": "Six free tools built on the ICAO Doc 9137 Part 3 method. Each opens on its own site.",
+    "toolsNote": "Independent training and screening material. Not an ICAO publication and not endorsed by ICAO. Screening results must be verified in the field.",
+    "audioSoon": "Voice-over coming soon",
+    "footer": "Waleed Mahrous. Independent professional portfolio.",
+    "journeyTitle": "The journey so far",
+    "journeySub": "From a Cairo veterinary clinic to airports across Egypt, to sustainable aviation fuel in Japan.",
+    "credTitle": "Education, courses and recognition",
+    "credSub": "Degrees, professional courses, awards, languages and licences.",
+    "expertiseTitle": "One person, four strands",
+    "expertiseSub": "Aviation safety and environment is the spine. The other strands feed it.",
+    "cvTitle": "Curriculum vitae",
+    "cvSub": "A general version. Tailored versions are available on request.",
+    "kpiAria": "Key figures",
+    "pathTabs": "Expertise areas",
+    "chooseArea": "Choose an area",
+    "notePrefix": "Note"
+  },
+  "intro": {
+    "scans": [
+      {"name": "Wildlife Hazard Management", "sub": "Wildlife hazard programmes for 8 Egyptian airports. Training and consultancy across Africa and the Middle East.", "chip": "WHMP · Aerodrome certification"},
+      {"name": "Environment, Health and Safety", "sub": "Integrated management systems across 20+ airports. Environmental and social management on a 30+ site metro project.", "chip": "ISO 9001 · ISO 14001 · OHSAS 18001 / ISO 45001"},
+      {"name": "Sustainable Aviation Fuel", "sub": "Section Chief at Euglena Co., Ltd., Japan. Feasibility, CAPEX/OPEX and commissioning of microalgae projects.", "chip": "SAF · HEFA · Microalgae"},
+      {"name": "Veterinary Roots", "sub": "Bachelor of Veterinary Medicine, Cairo University. Animal behaviour is the science behind wildlife control.", "chip": "BVSc"}
+    ]
+  },
+  "hero": {
+    "kicker": "Airport environment · safety · wildlife hazard management",
+    "name": "Waleed Mahrous",
+    "headline": "I help airports control wildlife risk, run safety and environment systems, and move toward sustainable fuel.",
+    "sub": "About 15 years across airports, megaprojects and sustainable aviation fuel. Veterinarian by training. Based in Japan, working with the Middle East, Africa and Asia.",
+    "openTo": "Open to opportunities in Saudi Arabia",
+    "photoAlt": "Portrait of Waleed Mahrous"
+  },
+  "kpis": [
+    {"n": "15+", "l": "years in aviation and environment"},
+    {"n": "22+", "l": "airports covered"},
+    {"n": "8", "l": "airport WHMPs co-written"},
+    {"n": "1,000+", "l": "people trained"},
+    {"n": "6", "l": "countries of participants"},
+    {"n": "6", "l": "free tools built"}
+  ],
+  "roles": [
+    "Airport Wildlife Hazard Manager",
+    "Airport Environment and Sustainability Manager",
+    "HSE Manager, aviation and megaprojects",
+    "SAF Project or Business Development Lead",
+    "Wildlife Hazard Management Consultant"
+  ],
+  "doors": [
+    {"id": "airports", "title": "I am hiring for an airport or HSE role", "text": "Wildlife hazard, environment, safety and certification support.", "go": "expertise/whm"},
+    {"id": "saf", "title": "I am hiring for a SAF or biofuel role", "text": "Feasibility, CAPEX/OPEX, feedstock and commissioning.", "go": "expertise/saf"},
+    {"id": "consult", "title": "I need wildlife hazard consultancy", "text": "StopBIRDSTRIKE: a free 30-minute WHMP gap review.", "go": "booking"}
+  ],
+  "paths": [
+    {
+      "id": "whm", "badge": "WILDLIFE · AVIATION", "title": "Aviation Wildlife Hazard Management",
+      "lead": "The core of my career: keeping wildlife away from aircraft, with programmes that airports can certify and teams can run.",
+      "stats": [{"n": "22+", "l": "airports covered"}, {"n": "8", "l": "airport WHMPs co-written"}, {"n": "6", "l": "countries of participants"}],
+      "bullets": [
+        "Helped write wildlife hazard management programmes (WHMPs) for 8 international airports in Egypt: Sharm El-Sheikh, Hurghada, Luxor, Aswan, Abu Simbel, Taba, Assiut and Borg El Arab. They became part of the aerodrome certification manuals.",
+        "Covered wildlife hazard management across 22+ airports at Egyptian Airports Company (2009 to 2015) as Wildlife Focal Point, and built a wildlife team at each airport: recruitment, visual and acoustic deterrents, training.",
+        "Represented Egypt at an ICAO and IATA workshop on wildlife and FOD hazards (2014).",
+        "Member of the ICAO MID regional safety working group on wildlife control (2014 to 2015), with participants from across the Middle East and North Africa. Contributed to the regional WHMP template.",
+        "Co-author of the MID Region wildlife management and control regulatory framework and guidance material, published by ICAO MID (RASG-MID Safety Advisory 13).",
+        "Consultant and instructor with United ATS since 2015: training, wildlife surveys, bird risk assessments and WHMP drafting. Supported the certification of Khartoum International Airport.",
+        "2024, major international airport in Saudi Arabia (through United ATS, name withheld under NDA): 13 km wildlife survey, wildlife risk assessment around the airport, mitigation measures, short, mid and long term action plans, and a bill of quantities with costed measures.",
+        "Delivered training to participants from Egypt, Sudan, Saudi Arabia, Nigeria, Ghana and Chad.",
+        "Founder of StopBIRDSTRIKE (2024): free tools and training built on ICAO Doc 9137 Part 3, independent and not an ICAO publication."
+      ]
+    },
+    {
+      "id": "ehs", "badge": "ISO · EHS", "title": "Environment, Health and Safety Systems",
+      "lead": "Systems thinking applied to airports and megaprojects: standards, audits, training and clear accountability.",
+      "stats": [{"n": "30+", "l": "construction sites managed"}, {"n": "1,000+", "l": "people trained"}, {"n": "3", "l": "management system standards"}],
+      "bullets": [
+        "Focal point for the integrated management system (ISO 9001, ISO 14001 and OHSAS 18001, now ISO 45001) across 20+ airports at Egyptian Airports Company: built, trained, audited.",
+        "Environmental and Social Manager, Cairo Metro Line 3 Phase 3 (January 2019 to September 2021), for a joint venture of Vinci Construction, Bouygues, Orascom and Arab Contractors: 30+ construction sites, including COVID-19 measures.",
+        "Across the career, designed and delivered training for 1,000+ people on safety, environmental awareness, incident response and wildlife hazards.",
+        "Member and reporter, main Occupational Health and Safety Committee, Egyptian Airports Company headquarters (2011 to 2015).",
+        "Member of the committee on solar energy for Egyptian airports, with SETEC.",
+        "ISO 14001 lead auditor course (IEMA approved). OSHA general industry, 30 hours. Diploma in Environmental Audit for Environment Inspectors in the Field of Aviation (2010 to 2011)."
+      ]
+    },
+    {
+      "id": "saf", "badge": "SAF · BIOFUEL", "title": "Sustainable Aviation Fuel",
+      "lead": "Where algae research meets engineering and business, at Euglena Co., Ltd. in Japan.",
+      "stats": [{"n": "5", "l": "years across 4 departments"}, {"n": "~3", "l": "years as Section Chief"}, {"n": "2", "l": "sugar feedstocks: oil palm trunk, sweet sorghum"}],
+      "bullets": [
+        "MSc, Environmental Science and Technology, Mie University, Japan (2015 to 2018, JICA scholarship): algae for aviation fuel. Six-month internship at Euglena in 2018.",
+        "Joined Euglena in October 2021, working from Egypt under a service agreement, then full time in Japan since March 2022.",
+        "Five years across R&D, business planning and engineering, business development and business creation. Section Chief for about three years, now in the Business Creation Section of the Energy Department.",
+        "Feasibility studies, CAPEX/OPEX estimates, PFD and P&ID review and commissioning support for heterotrophic microalgae cultivation (Euglena gracilis) and lipid production.",
+        "Leads biomass-to-sugar feedstock work: oil palm trunk juice (Malaysia) and sweet sorghum juice (India), with partners in both countries.",
+        "Worked on Global South feedstock feasibility in Bangladesh, aligned with Japanese government funding requirements.",
+        "Represented Euglena in technical and commercial discussions with a major energy company in Malaysia (name withheld).",
+        "About Euglena: founded 2005, listed on the Tokyo Stock Exchange Prime Market, built around microalgae, with biofuel as one of its business lines (<a target=\"_blank\" rel=\"noopener\" href=\"https://www.euglena.jp/en/companyinfo/company/\">euglena.jp</a>)."
+      ]
+    },
+    {
+      "id": "vet", "badge": "BVSc · VET", "title": "Veterinary Medicine",
+      "lead": "Where it started. Animal behaviour is the science behind wildlife control: animals learn, habituate and follow food, water and shelter.",
+      "stats": [{"n": "2007", "l": "BVSc, Cairo University"}, {"n": "2009-2015", "l": "small-animal clinic, Cairo"}],
+      "bullets": [
+        "Bachelor of Veterinary Medicine (BVSc), Faculty of Veterinary Medicine, Cairo University (2007).",
+        "Co-founded and ran Pet Welfare Center, a small-animal clinic in Cairo (2009 to 2015), as veterinarian and surgeon, and followed it up remotely until 2018.",
+        "Building a companion-animal veterinary curriculum (CAVP) on international guidelines (WSAVA, AAHA, IRIS and more)."
+      ]
+    }
+  ],
+  "journey": [
+    {"date": "2007", "role": "BVSc, Veterinary Medicine", "org": "Cairo University", "desc": "Trained alongside a veterinarian in small-animal surgery.", "tags": ["vet"]},
+    {"date": "2009 - 2015", "role": "Veterinarian and co-founder", "org": "Pet Welfare Center, Cairo", "desc": "Small-animal clinic. Followed up remotely from Japan until 2018.", "tags": ["vet"]},
+    {"date": "2009 - 2015", "role": "Environmental Specialist (Environment and OHS), Wildlife Focal Point, IMS Focal Point", "org": "Egyptian Airports Company, headquarters, Cairo", "desc": "Wildlife hazard management and environmental compliance across 22+ airports. WHMPs for 8 international airports. Focal point for the ISO 9001, ISO 14001 and OHSAS 18001 integrated management system.", "tags": ["whm", "ehs"]},
+    {"date": "2014 - 2015", "role": "Regional work within the airports role", "org": "ICAO and IATA workshop in Egypt, ICAO MID working group", "desc": "Represented Egypt at a wildlife and FOD workshop (2014). Contributed to the MID regional WHMP template with participants from across the Middle East and North Africa.", "tags": ["whm"]},
+    {"date": "2015 - present", "role": "Consultant and Instructor, Wildlife Hazard Management", "org": "United ATS", "desc": "Training in Egypt, Sudan and Saudi Arabia, wildlife surveys, bird risk assessments and WHMP drafting. 2024: a major airport assessment in Saudi Arabia (name withheld under NDA).", "tags": ["whm"]},
+    {"date": "2015 - 2018", "role": "MSc, Environmental Science and Technology", "org": "Mie University, Japan (JICA scholarship)", "desc": "Algae for aviation fuel. Peach Aviation internship at Kansai International Airport (2016). Six-month internship at Euglena (2018). Best presenter and best poster awards.", "tags": ["saf"]},
+    {"date": "2019 - 2021", "role": "Environmental and Social Manager", "org": "Cairo Metro Line 3, Phase 3 (Vinci Construction, Bouygues, Orascom, Arab Contractors joint venture)", "desc": "Environmental and social management across 30+ construction sites, including COVID-19 measures. 1 January 2019 to 30 September 2021.", "tags": ["ehs"]},
+    {"date": "2021 - present", "role": "Section Chief, Business Creation Section, Energy Department", "org": "Euglena Co., Ltd., Tokyo, Japan", "desc": "Started in October 2021 from Egypt, full time in Japan since March 2022. R&D, then business planning and engineering, then business development, now business creation. Feasibility, CAPEX/OPEX, commissioning, sugar feedstock projects with partners in Malaysia and India.", "tags": ["saf"]},
+    {"date": "2024 - present", "role": "Founder, StopBIRDSTRIKE", "org": "waleedmahrous.com", "desc": "A training and consultation platform for aviation wildlife hazard management: free tools, a video course and a growing professional community.", "tags": ["whm"]}
+  ],
+  "credentials": [
+    {"title": "Degrees", "items": [
+      "MSc, Environmental Science and Technology, Mie University, Japan (2015 to 2018), JICA scholarship",
+      "Bachelor of Veterinary Medicine (BVSc), Cairo University (2007)",
+      "Diploma: Environmental Audit for Environment Inspectors in the Field of Aviation, Studies and Capacity Building Center, Cairo (June 2010 to April 2011)"
+    ]},
+    {"title": "Management systems and safety", "items": [
+      "ISO 14001 lead auditor course (IEMA approved)",
+      "ISO 14001:2004 environmental management system course",
+      "ISO 9001:2008 certification course, plus internal auditor training at Egyptian Airports Company (2011)",
+      "OHSAS programme: planning, documentation, implementation, review",
+      "OSHA general industry, 30 hours, American University in Cairo",
+      "OH&S committee members programme (2011); first aid awareness (2011)"
+    ]},
+    {"title": "Aviation and environment", "items": [
+      "Strategic Airport Management, Narita International Airport, Japan (November 2013)",
+      "Environmental audits for aviation inspectors: basic, advanced and specialist programmes (2010 to 2011)",
+      "Air-pollution management systems, 15 days",
+      "Solid waste management and recycling (HBRC and UTI, 2010)",
+      "Internship, Peach Aviation, Kansai International Airport (2 weeks, September 2016)"
+    ]},
+    {"title": "Project and training skills", "items": [
+      "Project Management Professional (PMP) course, National Research Centre, Egypt",
+      "Training of Trainers, 60 hours (December 2009)",
+      "Instructor in the Egyptian Airports Company orientation course (August 2009)"
+    ]},
+    {"title": "Awards and recognition", "items": [
+      "Best presenter and presentation, master's mid-term presentation, Mie University (14 September 2017)",
+      "3rd rank, open-lab poster session, Mie University (1 September 2017)",
+      "Best poster award, Mie University technological innovation conference (3 December 2016)",
+      "2nd rank, Pitch Elevation Course, Mie University",
+      "Represented the ABE Initiative candidates at the first JICA and SDGC/A joint meeting (24 October 2017)"
+    ]},
+    {"title": "Roles, languages and licences", "items": [
+      "Egypt country manager and board member, KAKEHASHI AFRICA (since May 2019)",
+      "Permanent member, Mie University international committee for four continents",
+      "Member and reporter, main OH&S committee, Egyptian Airports Company headquarters (2011 to 2015)",
+      "Member, committee on solar energy for Egyptian airports, with SETEC",
+      "Languages: Arabic (native), English (business fluent), Japanese (basic conversational)",
+      "Valid International Driving Permit and Japanese licence; eligible for a Saudi driving licence"
+    ]}
+  ],
+  "tools": [
+    {"id": "orientation", "tag": "ORIENTATION", "title": "Doc 9137 Orientation Platform", "desc": "A ten-module orientation platform built on ICAO Doc 9137 Part 3, with chapter quizzes, a master exam, a risk calculator and a WHMP builder.", "free": true, "beta": true},
+    {"id": "essentials", "tag": "COURSE", "title": "WHM Essentials", "desc": "A 21-episode video course on wildlife hazard management essentials, with motion graphics and English and Arabic subtitles.", "free": true},
+    {"id": "awra", "tag": "RISK", "title": "AWRA", "desc": "Aviation wildlife risk assessment: rank species by probability and severity and see where limited control resources should go.", "free": true},
+    {"id": "intelligence", "tag": "INTELLIGENCE", "title": "Risk Intelligence Platform", "desc": "Upload bird observations for an airport, see wildlife pressure on a map and download the combined CSV and KML. eBird-based.", "free": true},
+    {"id": "habitat2d", "tag": "GIS", "title": "Habitat Scanner 2D", "desc": "Maps bird-attracting features around an airport. A preliminary scan to confirm in the field.", "free": true},
+    {"id": "habitat3d", "tag": "GIS 3D", "title": "Habitat Scanner 3D", "desc": "Screens habitat and wildlife attractants within 20 km of an airport from its ICAO code, with reports and KML export. A screening guide, not a certified survey.", "free": true, "beta": true}
+  ],
+  "cv": {
+    "headline": "Airport Environment, Safety and Wildlife Hazard Management Specialist",
+    "sub": "Integrated management systems (ISO 9001, 14001, 45001) | Sustainable Aviation Fuel",
+    "summary": "Airport environment, safety and wildlife hazard management specialist with about 15 years across airports, megaproject infrastructure and sustainable aviation fuel. Helped write wildlife hazard management programmes for eight Egyptian airports that became part of their aerodrome certification manuals, and contributed to the ICAO MID regional work on wildlife control. Delivered training and consultancy for participants from Egypt, Sudan, Saudi Arabia, Nigeria, Ghana and Chad. Led environmental and social management across 30+ construction sites on Cairo Metro Line 3 Phase 3. Section Chief at Euglena Co., Ltd. (Japan), working on feasibility, CAPEX/OPEX and commissioning of microalgae-based SAF feedstock projects. Veterinarian (BVSc). MSc, JICA scholar, Mie University. Native Arabic, business-fluent English, basic Japanese. Open to opportunities in Saudi Arabia.",
+    "competenciesTitle": "Core competencies",
+    "competencies": [
+      "Airport wildlife hazard management (WHMP) and aerodrome certification support",
+      "Wildlife surveys, bird risk assessments, mitigation and action plans, bills of quantities",
+      "Integrated management systems: ISO 9001, ISO 14001, OHSAS 18001 and ISO 45001",
+      "Environmental and social management on megaprojects",
+      "Training design and instructor-led delivery (aviation, HSE)",
+      "SAF project feasibility, CAPEX/OPEX, PFD/P&ID review, commissioning, partner liaison"
+    ],
+    "experienceTitle": "Professional experience",
+    "experience": [
+      {"title": "Section Chief, Business Creation Section, Energy Department", "org": "Euglena Co., Ltd.", "place": "Tokyo, Japan", "dates": "Oct 2021 - Present", "bullets": [
+        "Progressed through R&D, business planning and engineering, business development and business creation. Section Chief for about three years.",
+        "Feasibility studies, CAPEX/OPEX estimates, PFD and P&ID review and commissioning support for microalgae-based SAF feedstock and lipid production projects.",
+        "Lead a project converting oil palm trunk juice (Malaysia) and sweet sorghum juice (India) into sugar feedstock for heterotrophic Euglena cultivation, with partners in both countries.",
+        "Worked on feedstock cultivation feasibility in Bangladesh, aligned with Japanese government funding requirements.",
+        "Represented the company in technical and commercial discussions with a major energy company in Malaysia."
+      ]},
+      {"title": "Consultant and Instructor, Wildlife Hazard Management", "org": "United ATS", "place": "Egypt, with assignments in Sudan and Saudi Arabia", "dates": "2015 - Present", "bullets": [
+        "Deliver aviation training courses, including wildlife hazard management, in Egypt and for Sudanese civil aviation bodies. Trained participants from Egypt, Sudan, Saudi Arabia, Nigeria, Ghana and Chad.",
+        "Wildlife surveys, bird risk assessments and WHMP drafting. Supported the certification of Khartoum International Airport.",
+        "2024, major international airport in Saudi Arabia (name withheld under NDA): 13 km wildlife survey, wildlife risk assessment, mitigation measures, short, mid and long term action plans and a costed bill of quantities."
+      ]},
+      {"title": "Environmental and Social Manager", "org": "Cairo Metro Line 3, Phase 3 (Vinci Construction, Bouygues, Orascom, Arab Contractors joint venture)", "place": "Cairo, Egypt", "dates": "Jan 2019 - Sep 2021", "bullets": [
+        "Ran environmental and social management across 30+ construction sites.",
+        "Trained site and contractor staff on environmental and social requirements.",
+        "Directed COVID-19 measures: health surveillance, hygiene procedures and PPE enforcement.",
+        "Conducted environmental audits and reported HSE metrics to senior management and regulatory authorities."
+      ]},
+      {"title": "Environmental Specialist (Environment and OHS), Wildlife Focal Point, IMS Focal Point", "org": "Egyptian Airports Company", "place": "Cairo, Egypt", "dates": "Mar 2009 - Aug 2015", "bullets": [
+        "Covered wildlife hazard management and environmental compliance across 22+ airports.",
+        "Helped write WHMPs for eight international airports (Sharm El-Sheikh, Hurghada, Luxor, Aswan, Abu Simbel, Taba, Assiut, Borg El Arab) that became part of their aerodrome certification manuals.",
+        "Built a wildlife team at each airport: recruitment, visual and acoustic deterrents, training.",
+        "Focal point for the ISO 9001, ISO 14001 and OHSAS 18001 integrated management system; designed and delivered training for 1,000+ people across the career.",
+        "Represented Egypt at an ICAO and IATA wildlife and FOD workshop (2014) and contributed to the ICAO MID regional working group on wildlife control (2014 to 2015), including the regional WHMP template."
+      ]},
+      {"title": "Veterinarian and Co-founder", "org": "Pet Welfare Center", "place": "Cairo, Egypt", "dates": "2009 - 2015 (remote follow-up to 2018)", "bullets": [
+        "Small-animal clinic: medical care and surgery for companion animals."
+      ]}
+    ],
+    "educationTitle": "Education",
+    "education": [
+      "MSc, Environmental Science and Technology (algae-based sustainable aviation fuel), Mie University, Japan, 2015 to 2018. JICA scholarship",
+      "Diploma, Environmental Audit for Environment Inspectors in the Field of Aviation, Studies and Capacity Building Center, Cairo, 2010 to 2011",
+      "Bachelor of Veterinary Medicine (BVSc), Cairo University, 2007"
+    ],
+    "coursesTitle": "Selected courses",
+    "courses": [
+      "ISO 14001 lead auditor (IEMA approved)",
+      "OSHA general industry, 30 hours",
+      "Strategic Airport Management, Narita International Airport (2013)",
+      "Project Management Professional (PMP) course",
+      "Training of Trainers, 60 hours"
+    ],
+    "recognitionTitle": "Recognition and roles",
+    "recognition": [
+      "Co-author, MID Region wildlife management and control regulatory framework and guidance material (RASG-MID Safety Advisory 13)",
+      "Best presenter and best poster awards, Mie University (2016, 2017)",
+      "Egypt country manager and board member, KAKEHASHI AFRICA (since 2019)",
+      "Founder, StopBIRDSTRIKE (2024): six free tools and a video course"
+    ],
+    "languagesTitle": "Languages and licences",
+    "languages": "Arabic (native), English (business fluent), Japanese (basic conversational). Valid International Driving Permit and Japanese licence; eligible for a Saudi driving licence."
+  },
+  "markers": {
+    "jp": {"kind": "Career base", "name": "Japan", "note": "Based in Japan since 2015.", "pts": [
+      "MSc at Mie University (2015 to 2018), JICA scholarship, algae for aviation fuel",
+      "Euglena: internship in 2018, then Section Chief in the Energy Department (full time in Japan since March 2022)",
+      "Strategic Airport Management course, Narita International Airport (November 2013)",
+      "Two-week internship at Peach Aviation, Kansai International Airport (September 2016)",
+      "Best presenter and best poster awards at Mie University (2016, 2017)"
+    ]},
+    "eg": {"kind": "Career base", "name": "Cairo, Egypt", "note": "Home country, and where the career started.", "pts": [
+      "BVSc at Cairo University (2007); co-founded the Pet Welfare Center clinic",
+      "Egyptian Airports Company (2009 to 2015): wildlife hazard management across 22+ airports, WHMPs for 8 international airports",
+      "Focal point for the ISO 9001, ISO 14001 and OHSAS 18001 integrated management system",
+      "Represented Egypt at the ICAO and IATA wildlife and FOD workshop (2014) and in the ICAO MID working group (2014 to 2015)",
+      "Environmental and Social Manager, Cairo Metro Line 3 Phase 3 (2019 to 2021)",
+      "Consultant and instructor with United ATS since 2015"
+    ]},
+    "sd": {"kind": "Training and consultancy", "name": "Khartoum, Sudan", "note": "Training and support in-country.", "pts": [
+      "Consultant, trainer and instructor supporting the certification of Khartoum International Airport",
+      "Instructor for Sudan's airports holding company, civil aviation authority, civil aviation academy and an engineering consultancy",
+      "Sudan led the MID regional wildlife control work that Egypt and the UAE supported, which I contributed to"
+    ]},
+    "sa": {"kind": "Training and consultancy", "name": "Saudi Arabia", "note": "Training, and a major airport assessment in 2024.", "pts": [
+      "2024, major international airport (through United ATS, name withheld under NDA): 13 km wildlife survey, wildlife risk assessment, mitigation measures and action plans",
+      "Short, mid and long term action plans, and a bill of quantities with costed measures",
+      "Trained the airport team to continue the work",
+      "Training delivered to participants from Saudi Arabia"
+    ]},
+    "td": {"kind": "Trainees from", "name": "Chad", "note": "Trained wildlife hazard management participants from Chad.", "pts": []},
+    "ng": {"kind": "Trainees from", "name": "Nigeria", "note": "Trained wildlife hazard management participants from Nigeria.", "pts": []},
+    "gh": {"kind": "Trainees from", "name": "Ghana", "note": "Trained wildlife hazard management participants from Ghana.", "pts": []},
+    "my": {"kind": "Projects", "name": "Malaysia", "note": "Euglena project work, with several trips.", "pts": [
+      "Oil palm trunk juice as sugar feedstock for algae, with Malaysian partners",
+      "Technical and commercial discussions with a major energy company (name withheld)"
+    ]},
+    "in": {"kind": "Projects", "name": "India", "note": "Euglena project work with Indian partners.", "pts": [
+      "Sweet sorghum juice as sugar feedstock for algae, with Indian partners",
+      "Business trips for Euglena"
+    ]},
+    "bd": {"kind": "Projects", "name": "Bangladesh", "note": "A Euglena Global South project.", "pts": [
+      "Feasibility of sustainable feedstock cultivation, aligned with Japanese government funding requirements"
+    ]}
+  }
+}

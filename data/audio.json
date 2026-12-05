@@ -1,0 +1,20 @@
+{
+  "en": {
+    "globe": "audio/en/globe.mp3",
+    "expertise": "audio/en/expertise.mp3",
+    "journey": "audio/en/journey.mp3",
+    "credentials": "audio/en/credentials.mp3",
+    "tools": "audio/en/tools.mp3",
+    "contact": "audio/en/contact.mp3",
+    "cv": "audio/en/cv.mp3"
+  },
+  "ar": {
+    "globe": "audio/ar/globe.mp3",
+    "expertise": "audio/ar/expertise.mp3",
+    "journey": "audio/ar/journey.mp3",
+    "credentials": "audio/ar/credentials.mp3",
+    "tools": "audio/ar/tools.mp3",
+    "contact": "audio/ar/contact.mp3",
+    "cv": "audio/ar/cv.mp3"
+  }
+}
