@@ -6,6 +6,9 @@
     "description": "Waleed Mahrous: veterinarian, airport wildlife hazard management and environment and safety specialist, and Section Chief at Euglena Co., Ltd. (Japan) on sustainable aviation fuel. Founder of StopBIRDSTRIKE."
   },
   "ui": {
+    "msgSubject": "Getting in touch from your portfolio",
+    "msgBody": "Hello Waleed,\n\nI came across your portfolio and would like to get in touch. I am interested in one of these areas: wildlife hazard management at an airport, environment and safety systems, sustainable aviation fuel, or an opportunity in Saudi Arabia.\n\nCould we arrange a short call? Please let me know a convenient time.\n\nThank you.",
+    "msgBodyBiz": "Hello Waleed,\n\nI came across your portfolio and would like to discuss a project with you. The area is one of these: wildlife hazard management at an airport, environment and safety systems, or sustainable aviation fuel.\n\nCould we arrange a short call, or the free 30-minute WHMP gap review? Please let me know a convenient time.\n\nThank you.",
     "skipLink": "Skip to content",
     "skipIntro": "Skip intro",
     "replayIntro": "Replay intro",

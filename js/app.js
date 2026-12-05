@@ -43,7 +43,9 @@
     $('#brandMark').textContent=S.lang==='ar'?'و م':'WM';
   }
   function contactLinks(){
-    var s=S.shared.contact;return {wa:'https://wa.me/'+s.whatsapp,mailB:'mailto:'+s.emailBusiness,mailP:'mailto:'+s.emailPersonal};
+    var s=S.shared.contact,u=U(),q=encodeURIComponent,m=function(b){return 'subject='+q(u.msgSubject)+'&body='+q(b).replace(/%0A/g,'%0D%0A')};
+    /* ready-to-send messages in the language the page is open in */
+    return {wa:'https://wa.me/'+s.whatsapp+'?text='+q(u.msgBody),mailB:'mailto:'+s.emailBusiness+'?'+m(u.msgBodyBiz),mailP:'mailto:'+s.emailPersonal+'?'+m(u.msgBody)};
   }
   function renderGlobeView(){
     var c=C(),u=c.ui,sh=S.shared.contact,L=contactLinks();
@@ -94,8 +96,8 @@
   function wireX(root){
     $$('.xcard',root).forEach(function(c){
       var b=$('.xbody',c),m=$('.xmore',c);
-      var chk=function(){
-        if(c.classList.contains('open'))return;
+      var chk=c._chk=function(){
+        if(c.classList.contains('open')||c.classList.contains('noclip'))return;
         var o=b.scrollHeight>b.clientHeight+3;m.hidden=!o;c.classList.toggle('clip',o);
       };
       requestAnimationFrame(function(){requestAnimationFrame(chk)});
@@ -106,6 +108,9 @@
       };
     });
   }
+  /* clamped cards: measure again whenever the text size or the window changes, so a cut-off card always shows its + */
+  function recheckX(){requestAnimationFrame(function(){$$('.xcard').forEach(function(c){if(c._chk)c._chk()})})}
+  var rzT=0;addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(recheckX,150)});
   function renderExpertise(){
     var c=C(),u=c.ui;
     var tabs=c.paths.map(function(p){return '<button class="tab" role="tab" id="tab-'+p.id+'" aria-controls="pp" aria-selected="'+(p.id===S.path)+'" data-p="'+p.id+'">'+esc(p.title)+'</button>'}).join('');
@@ -190,7 +195,7 @@
   }
   function renderCreds(){
     var c=C(),u=c.ui;
-    $('#view-credentials').innerHTML='<div class="wrap">'+head(u.credTag,u.credTitle,u.credSub)+'<div class="cgrid">'+c.credentials.map(function(g){return xcard('section','<h3>'+esc(g.title)+'</h3><ul>'+g.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>','ccard')}).join('')+'</div></div>';
+    $('#view-credentials').innerHTML='<div class="wrap">'+head(u.credTag,u.credTitle,u.credSub)+'<div class="cgrid">'+c.credentials.map(function(g){return xcard('section','<h3>'+esc(g.title)+'</h3><ul>'+g.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>','ccard noclip')}).join('')+'</div></div>';
     wireX($('#view-credentials'));
   }
   function renderTools(){
@@ -207,16 +212,22 @@
       im.src=cfg.img;
     });
   }
+  var IC={
+    wa:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25d366"/><path d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.6 24.4l4.3-1.1A8.4 8.4 0 1 0 16 7.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.7 12.2c-.3.9 0 2.1 1.2 3.6 1.3 1.6 2.9 2.6 4.1 2.8.8.1 1.5-.5 1.7-1.2l-1.6-.9-.8.7c-.9-.3-2.2-1.4-2.8-2.5l.6-.8-.8-1.6c-.7 0-1.4.3-1.6.9z" fill="#fff"/></svg>',
+    mail:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b233"/><rect x="6.5" y="9.5" width="19" height="13" rx="2" fill="none" stroke="#14202f" stroke-width="1.9"/><path d="M7.5 11l8.5 6.5 8.5-6.5" fill="none" stroke="#14202f" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    li:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0a66c2"/><circle cx="10.2" cy="10.4" r="1.9" fill="#fff"/><rect x="8.5" y="13.4" width="3.4" height="9.6" fill="#fff"/><path d="M14.4 13.4h3.2v1.4c.6-1 1.8-1.7 3.3-1.7 2.9 0 3.7 1.9 3.7 4.5V23h-3.4v-4.7c0-1.3-.3-2.2-1.6-2.2-1.3 0-1.8.9-1.8 2.3V23h-3.4z" fill="#fff"/></svg>',
+    yt:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff0000"/><rect x="5.5" y="9.5" width="21" height="13" rx="4" fill="#fff"/><path d="M13.5 12.6v6.8l6-3.4z" fill="#ff0000"/></svg>',
+    sbs:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1b1b1b"/><path d="M6 20c3-1 5-3 6.5-6 1-2 3-3.500 5.500-3.500 1 0 2 .4 2.800 1l3.200-.5-2.200 2.600c0 4-2.800 8-8 8.400-3 .2-5.500-.7-7.800-2z" fill="#fcd100"/><circle cx="20.500" cy="13" r=".9" fill="#1b1b1b"/></svg>'};
   function renderContact(){
     var c=C(),u=c.ui,sh=S.shared.contact,L=contactLinks();
     $('#view-contact').innerHTML='<div class="wrap">'+head(u.contactTag,u.contactTitle,u.contactText)+'<div class="cgrid2">'+
       '<a class="cbox big" data-spot href="'+esc(sh.booking)+'" target="_blank" rel="noopener"><div><small>StopBIRDSTRIKE</small><b style="direction:inherit">'+esc(u.book)+'</b></div><span class="btn primary">'+esc(u.bookShort)+'</span></a>'+
-      '<a class="cbox" data-spot href="'+L.wa+'" target="_blank" rel="noopener"><small>'+esc(u.whatsapp)+'</small><b>'+esc(sh.whatsappDisplay)+'</b></a>'+
-      '<a class="cbox" data-spot href="'+L.mailB+'"><small>'+esc(u.email)+' ('+esc(u.preferred)+')</small><b>'+esc(sh.emailBusiness)+'</b></a>'+
-      '<a class="cbox" data-spot href="'+L.mailP+'"><small>'+esc(u.email)+' ('+esc(u.personal)+')</small><b>'+esc(sh.emailPersonal)+'</b></a>'+
-      '<a class="cbox" data-spot href="'+esc(sh.linkedin)+'" target="_blank" rel="noopener"><small>'+esc(u.linkedin)+'</small><b>linkedin.com/in/waleedmahrous</b></a>'+
-      '<a class="cbox" data-spot href="'+esc(sh.sbsPage)+'" target="_blank" rel="noopener"><small>'+esc(u.sbsPage)+'</small><b>StopBIRDSTRIKE</b></a>'+
-      '<a class="cbox" data-spot href="'+esc(sh.youtube)+'" target="_blank" rel="noopener"><small>'+esc(u.youtube)+'</small><b>@Stop_BIRDSTRIKE</b></a>'+
+      '<a class="cbox" data-spot href="'+L.wa+'" target="_blank" rel="noopener"><span class="ci">'+IC.wa+'</span><span class="cx"><small>'+esc(u.whatsapp)+'</small><b>'+esc(sh.whatsappDisplay)+'</b></span></a>'+
+      '<a class="cbox" data-spot href="'+L.mailB+'"><span class="ci">'+IC.mail+'</span><span class="cx"><small>'+esc(u.email)+' ('+esc(u.preferred)+')</small><b>'+esc(sh.emailBusiness)+'</b></span></a>'+
+      '<a class="cbox" data-spot href="'+L.mailP+'"><span class="ci">'+IC.mail+'</span><span class="cx"><small>'+esc(u.email)+' ('+esc(u.personal)+')</small><b>'+esc(sh.emailPersonal)+'</b></span></a>'+
+      '<a class="cbox" data-spot href="'+esc(sh.linkedin)+'" target="_blank" rel="noopener"><span class="ci">'+IC.li+'</span><span class="cx"><small>'+esc(u.linkedin)+'</small><b>linkedin.com/in/waleedmahrous</b></span></a>'+
+      '<a class="cbox" data-spot href="'+esc(sh.sbsPage)+'" target="_blank" rel="noopener"><span class="ci">'+IC.sbs+'</span><span class="cx"><small>'+esc(u.sbsPage)+'</small><b>StopBIRDSTRIKE</b></span></a>'+
+      '<a class="cbox" data-spot href="'+esc(sh.youtube)+'" target="_blank" rel="noopener"><span class="ci">'+IC.yt+'</span><span class="cx"><small>'+esc(u.youtube)+'</small><b>@Stop_BIRDSTRIKE</b></span></a>'+
       '</div></div>';
   }
   function renderCV(){
@@ -250,7 +261,7 @@
     if(v==='expertise')paintPath();
     if(S.globe){if(v==='globe'){S.globe.start();S.globe.resize()}else S.globe.stop()}
     if(!keep){window.scrollTo(0,0);var h=$('#view-'+v+' h1, #view-'+v+' h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
-    updateAudio();
+    updateAudio();recheckX();
   }
 
   /* ---------- audio (hidden until files are listed in data/audio.json) ---------- */
@@ -413,6 +424,7 @@
       var l=$('#fspct');l.textContent=PCT[idx]+'%';l.setAttribute('aria-label',U().textSize+' ('+PCT[idx]+'%)');l.title=U().textSize;
       $('#fsm').disabled=idx===0;$('#fsp').disabled=idx===PCT.length-1;
       if(S.globe)S.globe.resize();
+      recheckX();
     };
     set(idx);S.setSizeLabel=function(){set(idx)};
     $('#fsm').onclick=function(){set(idx-1)};$('#fsp').onclick=function(){set(idx+1)};$('#fspct').onclick=function(){set(2)};

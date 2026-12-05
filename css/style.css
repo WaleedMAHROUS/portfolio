@@ -500,3 +500,12 @@ html[lang="ar"] .jcard .date{font-family:var(--font)}
 .jcard{align-self:start}
 .tbody p{-webkit-line-clamp:2}
 .tbody .btn{padding:7px 12px;font-size:.88rem}
+
+/* v5.1: credentials show every line, contact icons */
+.noclip .xbody{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.noclip .xmore{display:none!important}
+.ccard.noclip{padding:14px 16px!important}
+.cbox:not(.big){display:flex;align-items:center;gap:12px}
+.cbox .ci{flex:none;width:36px;height:36px;display:block}
+.cbox .ci svg{width:100%;height:100%;display:block}
+.cbox .cx{min-width:0}
