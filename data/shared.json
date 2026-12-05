@@ -128,7 +128,8 @@
     {
       "id": "orientation",
       "url": "https://waleedmahrous.com/doc-9137-orientation-platform",
-      "viz": "modules"
+      "viz": "modules",
+      "img": "assets/tools/orientation.webp"
     },
     {
       "id": "essentials",
