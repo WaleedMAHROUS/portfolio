@@ -208,7 +208,7 @@
     $$('#view-tools .tviz').forEach(function(el){
       var cfg=S.shared.tools.filter(function(x){return x.id===el.dataset.id})[0];if(!cfg||!cfg.img)return;
       var im=new Image();im.alt='';
-      im.onload=function(){el.innerHTML='';el.appendChild(im);im.style.cssText='width:100%;height:100%;object-fit:cover'};
+      im.onload=function(){el.innerHTML='';el.appendChild(im);im.style.cssText='width:100%;height:100%;object-fit:'+(cfg.fit||'cover');if(cfg.bg)el.style.background=cfg.bg};
       im.src=cfg.img;
     });
   }
@@ -217,7 +217,7 @@
     mail:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b233"/><rect x="6.5" y="9.5" width="19" height="13" rx="2" fill="none" stroke="#14202f" stroke-width="1.9"/><path d="M7.5 11l8.5 6.5 8.5-6.5" fill="none" stroke="#14202f" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>',
     li:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0a66c2"/><circle cx="10.2" cy="10.4" r="1.9" fill="#fff"/><rect x="8.5" y="13.4" width="3.4" height="9.6" fill="#fff"/><path d="M14.4 13.4h3.2v1.4c.6-1 1.8-1.7 3.3-1.7 2.9 0 3.7 1.9 3.7 4.5V23h-3.4v-4.7c0-1.3-.3-2.2-1.6-2.2-1.3 0-1.8.9-1.8 2.3V23h-3.4z" fill="#fff"/></svg>',
     yt:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff0000"/><rect x="5.5" y="9.5" width="21" height="13" rx="4" fill="#fff"/><path d="M13.5 12.6v6.8l6-3.4z" fill="#ff0000"/></svg>',
-    sbs:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1b1b1b"/><path d="M6 20c3-1 5-3 6.5-6 1-2 3-3.500 5.500-3.500 1 0 2 .4 2.800 1l3.200-.5-2.200 2.600c0 4-2.800 8-8 8.400-3 .2-5.500-.7-7.800-2z" fill="#fcd100"/><circle cx="20.500" cy="13" r=".9" fill="#1b1b1b"/></svg>'};
+    sbs:'<img src="assets/img/sbs-icon.webp" width="36" height="36" alt="" style="border-radius:8px">'};
   function renderContact(){
     var c=C(),u=c.ui,sh=S.shared.contact,L=contactLinks();
     $('#view-contact').innerHTML='<div class="wrap">'+head(u.contactTag,u.contactTitle,u.contactText)+'<div class="cgrid2">'+

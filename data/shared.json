@@ -133,7 +133,10 @@
     {
       "id": "essentials",
       "url": "https://waleedmahrous.com/wildlife-hazard-management-essentials",
-      "viz": "course"
+      "viz": "course",
+      "img": "assets/tools/essentials.webp",
+      "fit": "contain",
+      "bg": "#fcd100"
     },
     {
       "id": "awra",
@@ -150,7 +153,8 @@
     {
       "id": "habitat2d",
       "url": "https://waleedmahrous.com/habitat-scanner-tool",
-      "viz": "habitat2d"
+      "viz": "habitat2d",
+      "img": "assets/tools/habitat2d.webp"
     },
     {
       "id": "habitat3d",
