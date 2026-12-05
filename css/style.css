@@ -244,6 +244,10 @@ html[lang="ar"] .intro .ichip{font-family:var(--font);letter-spacing:0}
   body{background:#fff}
   .cv{border:0;padding:0;max-width:none}
 }
+/* page numbers on the printed CV (Chrome and Edge 131+ draw @page margin boxes; other browsers print without them) */
+@page cvEn{margin:10mm 12mm 15mm;@bottom-center{content:"Page " counter(page) " of " counter(pages);font:9pt "IBM Plex Sans",Arial,sans-serif;color:#555}}
+@page cvAr{margin:10mm 12mm 15mm;@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font:9pt "IBM Plex Sans Arabic","IBM Plex Sans",Arial,sans-serif;color:#555;direction:rtl}}
+@media print{#view-cv{page:cvEn}html[lang="ar"] #view-cv{page:cvAr}}
 
 [tabindex="-1"]:focus{outline:none}
 
@@ -306,7 +310,8 @@ html[lang="ar"] .intro .ichip{font-family:var(--font);letter-spacing:0}
 .globe-view{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:calc(100vh - var(--topbar));padding:18px 28px}
 .globe-stage{position:absolute;top:0;bottom:0;inset-inline-end:0;inset-inline-start:auto;width:calc(100% - min(620px,52%) - 28px + 70px);height:auto;min-height:0}
 .globe-side{position:relative;z-index:3;border:0;background:none;padding:0;width:min(620px,52%);display:block}
-.legend{inset-inline-start:auto;inset-inline-end:14px;top:auto;bottom:44px}
+.legend{inset-inline:84px;margin-inline:auto;width:max-content;max-width:calc(100% - 168px);top:14px;bottom:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:3px 15px;pointer-events:none}
+.legend span{white-space:nowrap}
 .hcard{--lvl:0;position:relative;display:grid;gap:12px;padding:20px 22px;border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 24px 70px rgba(0,0,0,.32)}
 .hcard>*{min-width:0}
 .hcard.pre>.hrow{opacity:0}

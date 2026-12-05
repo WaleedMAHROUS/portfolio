@@ -46,7 +46,7 @@
       if(ended)return;ended=true;cancelAnimationFrame(raf);removeEventListener('resize',size);
       el.classList.add('gone');document.body.classList.remove('no-scroll');o.done(l);
     }
-    skip.onclick=function(){finish()};
+    skip.onclick=function(){finish(o.lang)};   /* the Skip click is a user gesture, so the welcome voice can start in the current language */
     lang.querySelectorAll('button').forEach(function(b){b.onclick=function(){finish(b.dataset.l)}});
     var cur=-1;
     function setStage(i){cur=i;var s=data.scans[i];lab.textContent=data.ui.scan+' '+(i+1)+' / '+N;H.textContent=s.name;S.textContent=s.sub;C.textContent=s.chip}

@@ -2,13 +2,14 @@
 (function(W){
   var D2R=Math.PI/180;
   var KCOL={career:'#f2b233',training:'#5ec2d8',projects:'#b79cff',trainees:'#6fd39a'};
+  var BZ=0.86;   /* default zoom: the globe starts a little smaller than before */
   function Globe(canvas,opts){
     var self=this;
     this.c=canvas;this.ctx=canvas.getContext('2d');
     this.land=opts.land;this.markers=opts.markers;this.arcs=opts.arcs;this.onPick=opts.onPick;
-    this.lon0=38*D2R;this.lat0=22*D2R;this.zoom=1;this.vx=0;this.vy=0;
+    this.lon0=38*D2R;this.lat0=22*D2R;this.zoom=BZ;this.vx=0;this.vy=0;
     this.names={};this.selected=null;this.hover=null;this.auto=!opts.reduced;this.reduced=!!opts.reduced;
-    this.t=0;this.dragging=false;this.ptrs={};this.pinch0=0;this.zoom0=1;this.running=false;this.moved=0;
+    this.t=0;this.dragging=false;this.ptrs={};this.pinch0=0;this.zoom0=BZ;this.running=false;this.moved=0;
     this.anim=null;this.dpr=Math.min(window.devicePixelRatio||1,2);
     this.byId={};this.markers.forEach(function(m){self.byId[m.id]=m});
     this.resize=this.resize.bind(this);window.addEventListener('resize',this.resize);
@@ -29,7 +30,7 @@
     this.draw();
   };
   P.R=function(){return Math.min(this.w,this.h)*0.4*this.zoom};
-  P.setZoom=function(z){this.zoom=Math.max(0.7,Math.min(4,z))};
+  P.setZoom=function(z){this.zoom=Math.max(0.55,Math.min(4,z))};
   P.proj=function(lon,lat,r){
     r=r||1;var la=lat*D2R,lo=lon*D2R,cl=Math.cos(la);
     var X=cl*Math.sin(lo)*r,Y=Math.sin(la)*r,Z=cl*Math.cos(lo)*r;
@@ -226,7 +227,7 @@
     this.kick();
   };
   P.reset=function(){
-    this.anim={t0:performance.now(),dur:this.reduced?1:700,l0:this.lon0,p0:this.lat0,l1:38*D2R,p1:22*D2R,z0:this.zoom,z1:1};
+    this.anim={t0:performance.now(),dur:this.reduced?1:700,l0:this.lon0,p0:this.lat0,l1:38*D2R,p1:22*D2R,z0:this.zoom,z1:BZ};
     var d=((this.anim.l1-this.lon0+Math.PI*3)%(Math.PI*2))-Math.PI;this.anim.l1=this.lon0+d;
     this.selected=null;this.auto=!this.reduced;this.kick();
   };
@@ -234,8 +235,8 @@
   P.flyIn=function(){
     var now=performance.now();this.born=this.reduced?null:now;
     if(this.reduced){this.kick();return}
-    this.zoom=0.72;this.lon0=38*D2R+Math.PI*0.95;this.lat0=0.5;
-    this.anim={t0:now,dur:3600,l0:this.lon0,p0:0.5,l1:38*D2R,p1:22*D2R,z0:0.72,z1:1};
+    this.zoom=0.62;this.lon0=38*D2R+Math.PI*0.95;this.lat0=0.5;
+    this.anim={t0:now,dur:3600,l0:this.lon0,p0:0.5,l1:38*D2R,p1:22*D2R,z0:0.62,z1:BZ};
     this.kick();
   };
   P.born=null;

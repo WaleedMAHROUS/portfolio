@@ -88,8 +88,8 @@
       '<div class="vdock"><div class="avwrap sm"><i class="rip"></i><i class="rip"></i><img class="avatar" src="assets/img/waleed-suit-sm.webp" width="64" height="64" alt=""></div><span class="abtn" data-audio-slot></span></div></div>';
   }
   /* expandable card: clamps long text, click toggles the full text */
-  function xcard(tag,html,cls,extra){
-    return '<'+tag+' class="xcard '+(cls||'')+'" data-spot '+(extra||'')+'><div class="xbody">'+html+'</div><button type="button" class="xmore" aria-expanded="false" aria-label="+"></button></'+tag+'>';
+  function xcard(tag,html,cls,extra,nospot){
+    return '<'+tag+' class="xcard '+(cls||'')+'" '+(nospot?'':'data-spot ')+(extra||'')+'><div class="xbody">'+html+'</div><button type="button" class="xmore" aria-expanded="false" aria-label="+"></button></'+tag+'>';
   }
   function wireX(root){
     $$('.xcard',root).forEach(function(c){
@@ -117,7 +117,7 @@
     var p=C().paths.filter(function(x){return x.id===S.path})[0]||C().paths[0];
     $$('#view-expertise .tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===p.id)});
     var el=$('#pp');if(!el)return;el.setAttribute('aria-labelledby','tab-'+p.id);
-    el.innerHTML='<div class="path"><div class="path-card"><span class="badge">'+esc(p.badge)+'</span><h3>'+esc(p.title)+'</h3><p class="lead">'+esc(p.lead)+'</p><div class="pstats">'+p.stats.map(function(s){return '<div class="pstat"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span></div>'}).join('')+'</div></div><ul class="blist">'+p.bullets.map(function(b){return xcard('li',b)}).join('')+'</ul></div>';
+    el.innerHTML='<div class="path"><div class="path-card"><span class="badge">'+esc(p.badge)+'</span><h3>'+esc(p.title)+'</h3><p class="lead">'+esc(p.lead)+'</p><div class="pstats">'+p.stats.map(function(s){return '<div class="pstat"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span></div>'}).join('')+'</div></div><ul class="blist">'+p.bullets.map(function(b){return xcard('li',b,'','',1)}).join('')+'</ul></div>';
     wireX(el);
   }
   /* journey: a snake path with a plane that flies from step to step, next to the detail card */
@@ -136,7 +136,8 @@
     var cols=Math.min(3,Math.max(1,n)),rows=Math.ceil(n/cols),P=[];
     for(var i=0;i<n;i++){
       var r=Math.floor(i/cols),k=i%cols,x=(r%2===0?k:cols-1-k);
-      P.push([cols===1?320:80+x*(480/(cols-1)),rows===1?190:70+r*(240/(rows-1))]);
+      var px=cols===1?320:80+x*(480/(cols-1));if(S.lang==='ar')px=640-px;   /* RTL: the path starts at the right and moves left */
+      P.push([px,rows===1?190:70+r*(240/(rows-1))]);
     }
     var pts=[],cum=[],total=0,d='',nodeLen=[0];
     if(n>1){
@@ -167,7 +168,8 @@
     var pts=JP.pts,cum=JP.cum;if(!JP.plane||!pts.length){if(JP.plane&&JP.P&&JP.P[0])JP.plane.setAttribute('transform','translate('+JP.P[0][0]+','+(JP.P[0][1])+')');return}
     var i=1;while(i<cum.length-1&&cum[i]<L)i++;
     var a=pts[i-1],b=pts[i],seg=(cum[i]-cum[i-1])||1,t=Math.max(0,Math.min(1,(L-cum[i-1])/seg)),x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
-    JP.plane.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+ang.toFixed(1)+') translate(0,-14)');
+    var flip=Math.abs(ang)>90;   /* moving leftwards: keep the plane upright */
+    JP.plane.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+ang.toFixed(1)+')'+(flip?' scale(1,-1)':'')+' translate(0,-14)');
     var dn=$('#jdone');if(dn)dn.style.strokeDasharray=L.toFixed(1)+' 99999';
   }
   function jCard(noAnim){
@@ -219,10 +221,10 @@
   }
   function renderCV(){
     var c=C(),u=c.ui,v=c.cv,sh=S.shared.contact;
-    var jobs=v.experience.map(function(j){return '<div class="job" data-spot><b>'+esc(j.title)+'</b><div class="m">'+esc(j.org)+' | '+esc(j.place)+' | '+esc(j.dates)+'</div><ul>'+j.bullets.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul></div>'}).join('');
+    var jobs=v.experience.map(function(j){return '<div class="job"><b>'+esc(j.title)+'</b><div class="m">'+esc(j.org)+' | '+esc(j.place)+' | '+esc(j.dates)+'</div><ul>'+j.bullets.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul></div>'}).join('');
     var ul=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'};
     $('#view-cv').innerHTML='<div class="wrap">'+head(u.cvTag,u.cvTitle,u.cvSub)+
-      '<div class="cv-actions"><a class="btn primary" href="'+esc(S.shared.cvFiles.en)+'" download>'+esc(u.downloadCvEn)+'</a><a class="btn primary" href="'+esc(S.shared.cvFiles.ar)+'" download>'+esc(u.downloadCvAr)+'</a><button class="btn" type="button" id="printBtn">'+esc(u.print)+'</button></div>'+
+      '<div class="cv-actions"><a class="btn primary" data-spot href="'+esc(S.shared.cvFiles.en)+'" download>'+esc(u.downloadCvEn)+'</a><a class="btn primary" data-spot href="'+esc(S.shared.cvFiles.ar)+'" download>'+esc(u.downloadCvAr)+'</a><button class="btn" data-spot type="button" id="printBtn">'+esc(u.print)+'</button></div>'+
       '<article class="cv"><h2>'+esc(c.hero.name)+'</h2><div class="cvh">'+esc(v.headline)+'</div><div class="cvs">'+esc(v.sub)+'</div>'+
       '<div class="cv-contact">'+esc(sh.whatsappDisplay)+' | '+esc(sh.emailBusiness)+' | '+esc(sh.emailPersonal)+' | linkedin.com/in/waleedmahrous</div>'+
       '<p style="margin-top:14px">'+esc(v.summary)+'</p><h3>'+esc(v.competenciesTitle)+'</h3>'+ul(v.competencies)+
@@ -277,7 +279,7 @@
       if(muted)lv*=.25;
       lvRaf=requestAnimationFrame(levelLoop);
     }else lvRaf=0;
-    W.voiceLevel=lv;document.documentElement.style.setProperty('--lvl',lv.toFixed(3));
+    spotTick();W.voiceLevel=lv;document.documentElement.style.setProperty('--lvl',lv.toFixed(3));
   }
   function wire(el){
     var ua=navigator.userActivation,AC=window.AudioContext||window.webkitAudioContext;
@@ -288,17 +290,30 @@
       src.connect(an);an.connect(actx.destination);
     }catch(e){an=null}
   }
+  /* voice-synced spotlight: data/cues.json holds the time at which each card, tab or journey stop is spoken (see tools/make_cues.py) */
   var spotIdx=-1;
-  function spotTarget(){
-    if(S.view==='journey')return {n:JP.list.length,go:function(i){jgo(i)}};
-    var els=$$('#view-'+S.view+' [data-spot]').filter(function(e){return e.offsetParent!==null});
-    return {n:els.length,go:function(i){els.forEach(function(e,k){e.classList.toggle('spot',k===i)});var e=els[i];if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'})}};
+  function cueList(){var c=S.cues&&S.cues[S.lang]&&S.cues[S.lang][auView];return c&&c.cues||null}
+  function setSpot(to){
+    var v=S.view;
+    $$('.spot').forEach(function(e){e.classList.remove('spot')});
+    if(v==='expertise'){
+      if(typeof to==='string'&&to!==S.path){S.path=to;paintPath();try{history.replaceState(null,'','#expertise-'+to)}catch(e){}}
+      var t=$('#view-expertise .tab[aria-selected="true"]'),pc=$('#view-expertise .path-card');if(t)t.classList.add('spot');if(pc)pc.classList.add('spot');
+    }else if(v==='journey'){
+      if(to==='filters'){var f=$('#view-journey .filters');if(f)f.classList.add('spot');return}
+      var all=C().journey,pos=-1,k;
+      for(k=0;k<JP.list.length;k++){var oi=all.indexOf(JP.list[k]);if(oi<=to)pos=k;if(oi>=to)break}
+      if(pos>=0&&pos!==JP.idx)jgo(pos);
+    }else{
+      var els=$$('#view-'+v+' [data-spot]').filter(function(e){return e.offsetParent!==null}),list=[].concat(to);
+      list.forEach(function(i,n){var e=els[i];if(!e)return;e.classList.add('spot');if(n===0&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'})});
+    }
   }
   function spotTick(){
-    if(!au||!au.duration||S.view==='globe'||auView!==S.view)return;
-    var tg=spotTarget();if(!tg.n)return;
-    var i=Math.min(tg.n-1,Math.floor(au.currentTime/au.duration*tg.n));
-    if(i!==spotIdx){spotIdx=i;tg.go(i)}
+    if(!au||S.view==='globe'||auView!==S.view)return;
+    var cues=cueList();if(!cues||!cues.length)return;
+    var t=au.currentTime+0.08,i=-1;for(var k=0;k<cues.length;k++){if(cues[k].t<=t)i=k;else break}
+    if(i!==spotIdx){spotIdx=i;if(i>=0)setSpot(cues[i].to)}
   }
   function spotClear(){spotIdx=-1;$$('.spot').forEach(function(e){e.classList.remove('spot')})}
   function stopAudio(){if(au){au.pause();au=null;auKey=null}spotClear();paintBtns();setFab()}
@@ -311,7 +326,7 @@
     me.onended=function(){if(au===me){au=null;auKey=null}spotClear();paintBtns();setFab()};
     var p=me.play();
     if(p&&p.catch)p.catch(function(){if(au===me){au=null;auKey=null}paintBtns();setFab()});
-    paintBtns();setFab();
+    paintBtns();setFab();return p;
   }
   function updateAudio(){
     var slot=$('#view-'+S.view+' [data-audio-slot]'),src=S.audio[S.lang]&&S.audio[S.lang][S.view],u=U();
@@ -334,7 +349,27 @@
   }
   function playWelcome(l){
     var src=S.audio[l]&&S.audio[l].globe;if(!src)return;
-    muted=false;playSrc(src,'globe');
+    muted=false;return playSrc(src,'globe');
+  }
+  /* returning visit or deep link: no gesture yet, so try at once and, if the browser refuses, start on the very first touch, click or key */
+  var armed=false;
+  function autoWelcome(){
+    if(S.view!=='globe'||au)return;
+    var l=S.lang,p=playWelcome(l);
+    if(p&&p.catch)p.then(function(){},function(){armWelcome(l)});
+  }
+  function armWelcome(l){
+    if(armed)return;armed=true;
+    var evs=['pointerdown','pointerup','touchend','click','keydown'];
+    function off(){armed=false;evs.forEach(function(e){document.removeEventListener(e,go,true)})}
+    function go(e){
+      if(S.view!=='globe'){off();return}
+      var t=e.target&&e.target.closest?e.target:null;
+      if(t&&t.closest('.listen,.vol,#vmute,#vfab')){off();return}      /* the visitor is using the audio controls themselves */
+      if(t&&t.closest('#nav,.tabs,#langBtn,#replay,.skip,.topbar a'))return;   /* navigation: wait for a different gesture */
+      off();if(!au)playWelcome(l);
+    }
+    evs.forEach(function(e){document.addEventListener(e,go,true)});
   }
   /* hero extras: clocks, count-up, first reveal */
   function tickClocks(){
@@ -386,8 +421,8 @@
   /* ---------- boot ---------- */
   function boot(){
     var l=pickLang();
-    Promise.all([json('data/shared.json'),json('data/land.json'),loadLang(l),json('data/audio.json').catch(function(){return {}})]).then(function(r){
-      S.shared=r[0];S.land=r[1];S.audio=r[3]||{};S.lang=l;
+    Promise.all([json('data/shared.json'),json('data/land.json'),loadLang(l),json('data/audio.json').catch(function(){return {}}),json('data/cues.json').catch(function(){return {}})]).then(function(r){
+      S.shared=r[0];S.land=r[1];S.audio=r[3]||{};S.cues=r[4]||{};S.lang=l;
       initTheme();initSize();
       applyLang(l,true);
       var markers=S.shared.markers;
@@ -405,7 +440,7 @@
       $('#replay').onclick=function(){try{sessionStorage.removeItem('wm_seen')}catch(e){}S.revealed=false;stopAudio();renderGlobeView();updateAudio();startIntro(true)};
       // other language preload (idle)
       (window.requestIdleCallback||setTimeout)(function(){loadLang(l==='ar'?'en':'ar')});
-      if(seenSession()||location.hash.length>2&&location.hash!=='#globe'&&location.hash!=='#/globe'){$('#intro').classList.add('gone');revealHero()}
+      if(seenSession()||location.hash.length>2&&location.hash!=='#globe'&&location.hash!=='#/globe'){$('#intro').classList.add('gone');revealHero();autoWelcome()}
       else startIntro(false);
     }).catch(function(e){
       document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Could not load data files. If you opened this file directly, serve the folder over http (for example <code>python3 -m http.server</code>). '+esc(e.message)+'</p>');
@@ -415,13 +450,14 @@
   function seenSession(){try{return sessionStorage.getItem('wm_seen')==='1'}catch(e){return false}}
   function startIntro(replay){
     var c=C();
-    W.runIntro({data:{scans:c.intro.scans,ui:{scan:c.ui.scan,chooseTitle:'Choose your language  |  اختر لغتك'}},reduced:reduced,done:function(l){
+    W.runIntro({lang:S.lang,data:{scans:c.intro.scans,ui:{scan:c.ui.scan,chooseTitle:'Choose your language  |  اختر لغتك'}},reduced:reduced,done:function(l){
       try{sessionStorage.setItem('wm_seen','1')}catch(e){}
       if(l)playWelcome(l);
       if(l&&l!==S.lang)loadLang(l).then(function(){applyLang(l);revealHero()});else revealHero();
       if(S.globe)S.globe.kick();
     }});
   }
+  W.audioEl=function(){return au};   /* test hook */
   W.boot=boot;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })(window.W=window.W||{});
