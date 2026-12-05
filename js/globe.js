@@ -98,7 +98,7 @@
     // arcs
     var self=this;this.arcs.forEach(function(a,ai){self.drawArc(ctx,a,ai)});
     // markers
-    this.markers.forEach(function(m){self.drawMarker(ctx,m,th)});
+    this._lab=[];this.markers.forEach(function(m){self.drawMarker(ctx,m,th)});this.placeLabels(ctx,th);
   };
   P.arcPts=function(a,b,steps){
     var A=this.byId[a],B=this.byId[b];if(!A||!B)return [];
@@ -129,7 +129,7 @@
       if(!(front||(vis&&p0[2]>-0.3)))continue;
       if(!front&&Math.hypot(p0[0],p0[1])<1)continue;
       var t=i/proj.length;if(t>frac)break;
-      ctx.strokeStyle='rgba(242,178,51,'+(hot?0.95:0.34+0.3*Math.sin(Math.PI*t))+')';
+      ctx.strokeStyle='rgba(242,178,51,'+(hot?0.95:0.16+0.2*Math.sin(Math.PI*t))+')';
       ctx.beginPath();ctx.moveTo(cx+p0[0]*R,cy-p0[1]*R);ctx.lineTo(cx+p1[0]*R,cy-p1[1]*R);ctx.stroke();
     }
     // travelling pulse
@@ -147,15 +147,36 @@
     ctx.beginPath();ctx.arc(s[0],s[1],5+ph*15,0,6.2832);ctx.stroke();ctx.globalAlpha=pop;
     ctx.fillStyle=col;ctx.beginPath();ctx.arc(s[0],s[1],sel||hov?6.5:4.6,0,6.2832);ctx.fill();
     ctx.strokeStyle=th.light?'#fff':'#08101d';ctx.lineWidth=1.5;ctx.stroke();
-    var name=this.names[m.id],narrow=this.w<560,show=!narrow||sel||hov||m.k==='career'||m.id==='sa'||m.id==='sd';
+    var name=this.names[m.id];
+    if(name&&pop>=1)(this._lab=this._lab||[]).push({m:m,x:s[0],y:s[1],name:name,sel:sel,hov:hov,pri:sel?100:hov?90:m.k==='career'?50:m.id==='sa'?45:m.id==='sd'?20:10});
     ctx.globalAlpha=1;
-    if(name&&show&&this.zoom>=0.95&&pop>=1){
-      ctx.font=(sel||hov?'600 ':'500 ')+(narrow?11:12)+'px '+(document.documentElement.lang==='ar'?'"Plex Sans Arabic"':'"Plex Sans"')+',sans-serif';
-      var tw=ctx.measureText(name).width,right=s[0]<this.w/2+this.R()*0.1;
-      var tx=right?s[0]+10:s[0]-10-tw;tx=Math.max(4,Math.min(this.w-tw-4,tx));var ty=s[1]+4;
-      ctx.lineWidth=3;ctx.strokeStyle=th.light?'rgba(244,241,234,.95)':'rgba(8,16,29,.9)';ctx.strokeText(name,tx,ty);
-      ctx.fillStyle=th.text;ctx.fillText(name,tx,ty);
+  };
+  /* label placement without collisions: try right, left, above, below; hide labels that cannot fit (they show on hover or select) */
+  P.placeLabels=function(ctx,th){
+    var L=this._lab||[];this._lab=[];if(!L.length)return;
+    var narrow=this.w<560,sz=narrow?11:12;
+    ctx.font=(document.documentElement.lang==='ar'?'"Plex Sans Arabic"':'"Plex Sans"')+',sans-serif';
+    var placed=[],dots=L.map(function(l){return [l.x-8,l.y-8,l.x+8,l.y+8]}),self=this;
+    L.sort(function(a,b){return b.pri-a.pri});
+    function hit(r){
+      for(var i=0;i<placed.length;i++){var q=placed[i];if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return true}
+      for(var j=0;j<dots.length;j++){var d=dots[j];if(r[0]<d[2]&&r[2]>d[0]&&r[1]<d[3]&&r[3]>d[1])return true}
+      return false;
     }
+    L.forEach(function(l){
+      ctx.font=(l.sel||l.hov?'600 ':'500 ')+sz+'px '+(document.documentElement.lang==='ar'?'"Plex Sans Arabic"':'"Plex Sans"')+',sans-serif';
+      var tw=ctx.measureText(l.name).width+4,h=sz+9,x=l.x,y=l.y,
+          opts=[[x+10,y-h/2],[x-10-tw,y-h/2],[x-tw/2,y-h-8],[x-tw/2,y+9]],pick=null;
+      for(var i=0;i<opts.length;i++){
+        var o=opts[i],r=[o[0]-2,o[1],o[0]+tw+2,o[1]+h];
+        if(r[0]<4||r[2]>self.w-4||r[1]<4||r[3]>self.h-4)continue;
+        if(!hit(r)){pick=o;placed.push(r);break}
+      }
+      if(!pick&&(l.sel||l.hov)){pick=opts[0];placed.push([pick[0],pick[1],pick[0]+tw,pick[1]+h])}
+      if(!pick)return;
+      ctx.lineWidth=3;ctx.strokeStyle=th.light?'rgba(244,241,234,.95)':'rgba(8,16,29,.9)';ctx.strokeText(l.name,pick[0],pick[1]+h-8);
+      ctx.fillStyle=th.text;ctx.fillText(l.name,pick[0],pick[1]+h-8);
+    });
   };
   P.hit=function(x,y){
     var best=null,bd=22*22;
@@ -207,7 +228,7 @@
   P.reset=function(){
     this.anim={t0:performance.now(),dur:this.reduced?1:700,l0:this.lon0,p0:this.lat0,l1:38*D2R,p1:22*D2R,z0:this.zoom,z1:1};
     var d=((this.anim.l1-this.lon0+Math.PI*3)%(Math.PI*2))-Math.PI;this.anim.l1=this.lon0+d;
-    this.selected=null;this.kick();
+    this.selected=null;this.auto=!this.reduced;this.kick();
   };
   /* cinematic entrance: the Earth spins in from far away, arcs draw themselves, markers pop in */
   P.flyIn=function(){

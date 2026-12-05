@@ -1,7 +1,7 @@
 /* Loading intro (about 7 s): a plane on SAF flies airport to airport along a runway that fills like a progress bar,
    while a detection dog trots underneath. Four stages with text, then a language chooser. Returning visitors skip. */
 (function(W){
-  var T_STAGE=1700,N=4,X0=14,X1=626,RW=X1-X0;
+  var T_STAGE=4300,N=4,X0=14,X1=626,RW=X1-X0;
   function airport(x){
     return '<g transform="translate('+x+',170)"><rect x="0" y="-22" width="62" height="22" rx="3" fill="#16294a" stroke="#2c4166"/>'+
       [6,16,26,36,46].map(function(a){return '<rect x="'+a+'" y="-15" width="6" height="5" rx="1" fill="#f2b233" opacity=".85"/>'}).join('')+
@@ -79,7 +79,7 @@
         var fade=f<0.12?f/0.12:f>0.88?(1-f)/0.12:1;H.style.opacity=S.style.opacity=C.style.opacity=fade;
         pct.textContent=Math.round(k*100)+'%';
       }else if(!lang.dataset.shown){
-        lang.dataset.shown=1;lang.style.display='flex';H.style.opacity=S.style.opacity=C.style.opacity=1;
+        lang.dataset.shown=1;lang.style.display='flex';skip.style.display='none';H.style.opacity=S.style.opacity=C.style.opacity=1;
         H.textContent=data.ui.chooseTitle;S.textContent='';C.textContent='';lab.textContent='';pct.textContent='100%';
         lang.querySelector('button').focus();
       }
