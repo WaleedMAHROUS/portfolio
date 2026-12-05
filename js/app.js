@@ -47,17 +47,23 @@
   }
   function renderGlobeView(){
     var c=C(),u=c.ui,sh=S.shared.contact,L=contactLinks();
+    var cities=[['Asia/Tokyo',u.cityJp],['Asia/Riyadh',u.citySa]];
     $('#heroTxt').innerHTML=
-      '<div class="vhint" id="vhint" role="status" aria-live="polite"><p></p></div>'+
-      '<div class="hero-top"><img class="avatar" src="assets/img/waleed-suit-sm.webp" width="104" height="104" alt="'+esc(c.hero.photoAlt)+'"><div><div class="mono">'+esc(c.hero.kicker)+'</div><h1>'+esc(c.hero.name)+'</h1></div></div>'+
-      '<p class="headline">'+esc(c.hero.headline)+'</p><p class="sub">'+esc(c.hero.sub)+'</p>'+
-      '<span class="openchip"><i></i>'+esc(c.hero.openTo)+'</span>'+
-      '<div class="kpis" role="list" aria-label="'+esc(u.kpiAria)+'">'+c.kpis.map(function(k){return '<div class="kpi" role="listitem"><b>'+esc(k.n)+'</b><span>'+esc(k.l)+'</span></div>'}).join('')+'</div>'+
-      '<div><div class="mono" style="margin-bottom:8px">'+esc(u.doorsTitle)+'</div><div class="doors">'+c.doors.map(function(d){
+      '<div class="hcard'+(S.revealed?'':' pre')+'" id="hcard">'+
+      '<div class="hrow htop" style="--i:0"><span class="mono">'+esc(c.hero.kicker)+'</span><span class="clocks" aria-hidden="true">'+cities.map(function(x){return '<span><i></i>'+esc(x[1])+' <b data-tz="'+x[0]+'"></b></span>'}).join('')+'</span></div>'+
+      '<div class="hrow hid" style="--i:1"><div class="avwrap"><img class="avatar" src="assets/img/waleed-suit-sm.webp" width="92" height="92" alt="'+esc(c.hero.photoAlt)+'"></div>'+
+        '<div class="hname"><h1>'+esc(c.hero.name)+'</h1><span class="openchip"><i></i>'+esc(c.hero.openTo)+'</span></div></div>'+
+      '<p class="headline hrow" style="--i:2">'+esc(c.hero.headline)+'</p>'+
+      '<p class="sub hrow" style="--i:3">'+esc(c.hero.sub)+'</p>'+
+      '<div class="hrow hact" style="--i:4"><span class="abtn" data-audio-slot></span>'+
+        '<a class="btn primary" href="'+esc(S.shared.cvFiles[S.lang])+'" download>'+esc(u.downloadCv)+'</a><a class="btn" href="#contact">'+esc(u.nav.contact)+'</a></div>'+
+      '<div class="hstats hrow" style="--i:5" role="list" aria-label="'+esc(u.kpiAria)+'">'+c.kpis.map(function(k){return '<div class="hs" role="listitem"><b data-n="'+esc(k.n)+'">'+esc(k.n)+'</b><span>'+esc(k.l)+'</span></div>'}).join('')+'</div>'+
+      '<div class="hdoors hrow" style="--i:6"><div class="mono">'+esc(u.doorsTitle)+'</div><div class="hd-grid">'+c.doors.map(function(d){
         var href=d.go==='booking'?sh.booking:'#'+d.go.replace('/','-'),ext=d.go==='booking'?' target="_blank" rel="noopener"':'';
-        return '<a class="door" href="'+esc(href)+'"'+ext+'><div><b>'+esc(d.title)+'</b><span>'+esc(d.text)+'</span></div><span class="arr">&rarr;</span></a>'}).join('')+'</div></div>'+
-      '<div class="cta-row"><a class="btn primary" href="'+esc(S.shared.cvFiles[S.lang])+'" download>'+esc(u.downloadCv)+'</a><a class="btn" href="#contact">'+esc(u.nav.contact)+'</a></div>'+'<span class="abtn" data-audio-slot></span>'+
-      '<div><div class="mono" style="margin-bottom:6px">'+esc(u.rolesTitle)+'</div><ul class="roles">'+c.roles.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></div>';
+        return '<a class="hd" href="'+esc(href)+'"'+ext+'><b>'+esc(d.title)+'</b><span>'+esc(d.text)+'</span><i class="arr">&rarr;</i></a>'}).join('')+'</div></div>'+
+      '<div class="hrow hroles" style="--i:7"><span class="mono">'+esc(u.rolesTitle)+'</span><div class="rmask"><ul class="roles" role="list">'+c.roles.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul><ul class="roles dup" aria-hidden="true">'+c.roles.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></div></div>'+
+      '</div>';
+    tickClocks();
     $('#legend').innerHTML=['career','training','projects','trainees'].map(function(k){return '<span><i style="background:'+W.KCOL[k]+'"></i>'+esc(u.legend[k])+'</span>'}).join('');
     $('#gHint').textContent=u.hint;
     $('#zin').setAttribute('aria-label',u.zoomIn);$('#zout').setAttribute('aria-label',u.zoomOut);$('#zreset').setAttribute('aria-label',u.resetView);
@@ -142,7 +148,7 @@
   }
   function renderAll(){
     renderChrome();renderGlobeView();renderExpertise();renderJourney();renderCreds();renderTools();renderContact();renderCV();
-    showView(S.view,true);updateAudio();paintHint();setFab();
+    showView(S.view,true);updateAudio();setFab();
   }
 
   /* ---------- routing ---------- */
@@ -162,7 +168,7 @@
   }
 
   /* ---------- audio (hidden until files are listed in data/audio.json) ---------- */
-  var au=null,auKey=null,auView=null,muted=false,vol=parseFloat(store.get('wm_vol')),hintT=null;
+  var au=null,auKey=null,auView=null,muted=false,vol=parseFloat(store.get('wm_vol')),actx=null,an=null,anBuf=null,lvRaf=0;
   if(isNaN(vol))vol=1;
   var ICON_ON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
       ICON_OFF='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
@@ -177,23 +183,37 @@
       b.classList.toggle('playing',on);$('.lt',b).textContent=on?U().stop:U().listen;$('.lic',b).innerHTML=on?'&#9632;':'&#9658;';
     });
   }
+  /* voice level drives the avatar ring and the globe glow: real audio analysis when the page was just touched, a soft simulation otherwise */
+  function levelLoop(t){
+    var card=$('#hcard'),lv=0;
+    if(au&&!au.paused){
+      if(an){an.getByteFrequencyData(anBuf);var sum=0;for(var i=2;i<22;i++)sum+=anBuf[i];lv=Math.min(1,sum/20/150)}
+      else lv=.3+.25*Math.abs(Math.sin(t/230))+.2*Math.abs(Math.sin(t/97));
+      if(muted)lv*=.25;
+      lvRaf=requestAnimationFrame(levelLoop);
+    }else lvRaf=0;
+    W.voiceLevel=lv;if(card)card.style.setProperty('--lvl',lv.toFixed(3));
+  }
+  function wire(el){
+    var ua=navigator.userActivation,AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC||!ua||!ua.isActive)return;
+    try{
+      actx=actx||new AC();if(actx.state==='suspended')actx.resume();
+      var src=actx.createMediaElementSource(el);an=actx.createAnalyser();an.fftSize=64;anBuf=new Uint8Array(an.frequencyBinCount);
+      src.connect(an);an.connect(actx.destination);
+    }catch(e){an=null}
+  }
   function stopAudio(){if(au){au.pause();au=null;auKey=null}paintBtns();setFab()}
   function playSrc(src,view){
     if(au)au.pause();
-    au=new Audio(src);au.volume=vol;au.muted=muted;auKey=src;auView=view;var me=au;
-    me.onplay=me.onpause=function(){paintBtns();setFab()};
+    an=null;au=new Audio(src);au.volume=vol;au.muted=muted;auKey=src;auView=view;var me=au;
+    wire(me);
+    me.onplay=function(){paintBtns();setFab();if(!lvRaf)lvRaf=requestAnimationFrame(levelLoop)};
+    me.onpause=function(){paintBtns();setFab()};
     me.onended=function(){if(au===me){au=null;auKey=null}paintBtns();setFab()};
     var p=me.play();
-    if(p&&p.catch)p.catch(function(){if(au===me){au=null;auKey=null}paintBtns();setFab();showHint('offer')});
+    if(p&&p.catch)p.catch(function(){if(au===me){au=null;auKey=null}paintBtns();setFab()});
     paintBtns();setFab();
-  }
-  function showHint(kind){
-    S.hint=kind;paintHint();clearTimeout(hintT);hintT=setTimeout(function(){S.hint=null;paintHint()},kind==='on'?9500:8500);
-  }
-  function paintHint(){
-    var h=$('#vhint');if(!h)return;var u=U();
-    $('p',h).textContent=S.hint==='on'?u.voiceOn:S.hint==='offer'?u.voiceOffer:$('p',h).textContent;
-    h.classList.toggle('show',!!S.hint&&S.view==='globe');
   }
   function updateAudio(){
     var slot=$('#view-'+S.view+' [data-audio-slot]'),src=S.audio[S.lang]&&S.audio[S.lang][S.view],u=U();
@@ -206,7 +226,7 @@
     b.onclick=function(){
       if(au&&auKey===src&&!au.paused){au.pause();return}
       if(au&&auKey===src&&au.paused&&au.currentTime>0&&!au.ended){au.play();return}
-      S.hint=null;paintHint();playSrc(src,S.view);
+      playSrc(src,S.view);
     };
     r.oninput=function(){
       vol=r.value/100;store.set('wm_vol',vol);if(au)au.volume=vol;
@@ -216,7 +236,31 @@
   }
   function playWelcome(l){
     var src=S.audio[l]&&S.audio[l].globe;if(!src)return;
-    muted=false;playSrc(src,'globe');showHint('on');
+    muted=false;playSrc(src,'globe');
+  }
+  /* hero extras: clocks, count-up, first reveal */
+  function tickClocks(){
+    $$('.clocks b').forEach(function(b){
+      try{b.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:b.dataset.tz}).format(new Date())}catch(e){b.textContent=''}
+    });
+  }
+  setInterval(tickClocks,20000);
+  function countUp(){
+    if(reduced)return;
+    $$('.hs b').forEach(function(b,i){
+      var m=(b.dataset.n||'').match(/^([\d,]+)(.*)$/);if(!m)return;
+      var end=parseInt(m[1].replace(/,/g,''),10),big=m[1].indexOf(',')>=0,t0=performance.now()+300+i*90;
+      (function step(t){
+        var k=Math.max(0,Math.min(1,(t-t0)/1400)),e=1-Math.pow(1-k,3),v=Math.round(end*e);
+        b.textContent=(big?v.toLocaleString('en-US'):v)+m[2];
+        if(k<1)requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }
+  function revealHero(){
+    if(S.revealed)return;S.revealed=true;
+    var card=$('#hcard');if(card){card.classList.remove('pre');card.classList.add('play')}
+    countUp();if(S.globe)S.globe.flyIn();
   }
 
   /* ---------- theme, size, language ---------- */
@@ -256,28 +300,23 @@
       renderAll();
       addEventListener('hashchange',route);route();
       $('#langBtn').onclick=function(){stopAudio();var n=S.lang==='ar'?'en':'ar';loadLang(n).then(function(){applyLang(n)})};
-      $('#replay').onclick=function(){store.set('wm_seen','');startIntro(true)};
+      $('#replay').onclick=function(){try{sessionStorage.removeItem('wm_seen')}catch(e){}S.revealed=false;stopAudio();renderGlobeView();updateAudio();startIntro(true)};
       // other language preload (idle)
       (window.requestIdleCallback||setTimeout)(function(){loadLang(l==='ar'?'en':'ar')});
-      if(store.get('wm_seen')==='1'||location.hash.length>2&&location.hash!=='#globe'&&location.hash!=='#/globe'){$('#intro').classList.add('gone');offerOnce()}
+      if(seenSession()||location.hash.length>2&&location.hash!=='#globe'&&location.hash!=='#/globe'){$('#intro').classList.add('gone');revealHero()}
       else startIntro(false);
     }).catch(function(e){
       document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Could not load data files. If you opened this file directly, serve the folder over http (for example <code>python3 -m http.server</code>). '+esc(e.message)+'</p>');
       var i=$('#intro');if(i)i.classList.add('gone');
     });
   }
-  function offerOnce(){
-    var seen;try{seen=sessionStorage.getItem('wm_offer')}catch(e){}
-    if(seen||S.view!=='globe'||!(S.audio[S.lang]&&S.audio[S.lang].globe))return;
-    try{sessionStorage.setItem('wm_offer','1')}catch(e){}
-    setTimeout(function(){showHint('offer')},1200);
-  }
+  function seenSession(){try{return sessionStorage.getItem('wm_seen')==='1'}catch(e){return false}}
   function startIntro(replay){
     var c=C();
     W.runIntro({data:{scans:c.intro.scans,ui:{scan:c.ui.scan,chooseTitle:'Choose your language  |  اختر لغتك'}},reduced:reduced,done:function(l){
-      store.set('wm_seen','1');
-      if(l)playWelcome(l);else offerOnce();
-      if(l&&l!==S.lang)loadLang(l).then(function(){applyLang(l)});
+      try{sessionStorage.setItem('wm_seen','1')}catch(e){}
+      if(l)playWelcome(l);
+      if(l&&l!==S.lang)loadLang(l).then(function(){applyLang(l);revealHero()});else revealHero();
       if(S.globe)S.globe.kick();
     }});
   }
