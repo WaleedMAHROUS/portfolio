@@ -28,6 +28,7 @@
   <nav class="nav" id="nav" aria-label="Sections"></nav>
   <div class="tools">
     <button class="ibtn fs" id="fsm" type="button" aria-label="Smaller text">A-</button>
+    <button class="ibtn fs pct" id="fspct" type="button">100%</button>
     <button class="ibtn fs" id="fsp" type="button" aria-label="Larger text">A+</button>
     <button class="ibtn" id="themeBtn" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
     <button class="ibtn" id="langBtn" type="button" lang="ar">عربي</button>
@@ -62,12 +63,16 @@
 
 <footer><span id="footTxt"></span> &middot; <button type="button" id="replay"></button></footer>
 
+<div id="vfab"><button type="button" id="vmute"></button></div>
+
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Intro">
   <canvas aria-hidden="true"></canvas>
   <button class="skip2" type="button">Skip intro | تخطي</button>
   <div class="in">
     <div class="tagline">WALEED MAHROUS</div>
-    <div class="tagline scanlab" style="margin-top:18px"></div>
+    <div class="scene" aria-hidden="true"></div>
+    <div class="tagline scanlab"></div>
+    <div class="pct" aria-hidden="true"></div>
     <h2 aria-live="polite"></h2>
     <p class="isub"></p>
     <span class="ichip"></span>
